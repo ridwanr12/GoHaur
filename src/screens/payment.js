@@ -71,15 +71,12 @@ const PaymentScreen = ({navigation, route}) => {
 
   const effectiveStore = liveStore || store;
 
-  const applyLocation = useCallback(
-    (nextCoords, nextAddress) => {
-      setCoords(nextCoords);
-      if (nextAddress) {
-        setAddress(nextAddress);
-      }
-    },
-    [],
-  );
+  const applyLocation = useCallback((nextCoords, nextAddress) => {
+    setCoords(nextCoords);
+    if (nextAddress) {
+      setAddress(nextAddress);
+    }
+  }, []);
 
   const loadSavedLocation = useCallback(async () => {
     try {
@@ -139,12 +136,16 @@ const PaymentScreen = ({navigation, route}) => {
   }, [coords, effectiveStore]);
 
   const hasDeliveryPoint = Boolean(coords);
-  const roundedDistanceKm = distanceKm != null ? roundDistanceKm(distanceKm) : null;
+  const roundedDistanceKm =
+    distanceKm != null ? roundDistanceKm(distanceKm) : null;
   const isOutOfRange =
     roundedDistanceKm != null && roundedDistanceKm >= MAX_DELIVERY_DISTANCE_KM;
-  const hasValidPoint = hasDeliveryPoint && roundedDistanceKm != null && !isOutOfRange;
+  const hasValidPoint =
+    hasDeliveryPoint && roundedDistanceKm != null && !isOutOfRange;
 
-  const shippingCost = hasValidPoint ? getShippingCost(roundedDistanceKm) : null;
+  const shippingCost = hasValidPoint
+    ? getShippingCost(roundedDistanceKm)
+    : null;
   const productTotal = items.reduce(
     (total, item) => total + Number(item.price) * item.quantity,
     0,
@@ -214,19 +215,31 @@ const PaymentScreen = ({navigation, route}) => {
 
   const handleCreateOrder = async () => {
     if (!coords) {
-      Alert.alert('Lokasi belum ada', 'Tentukan titik pengiriman terlebih dahulu.');
+      Alert.alert(
+        'Lokasi belum ada',
+        'Tentukan titik pengiriman terlebih dahulu.',
+      );
       return;
     }
     if (!address.trim()) {
       Alert.alert('Alamat kosong', 'Isi alamat pengiriman terlebih dahulu.');
       return;
     }
-    if (roundedDistanceKm == null || roundedDistanceKm >= MAX_DELIVERY_DISTANCE_KM) {
-      Alert.alert('Di luar jangkauan', 'Alamat pengiriman lebih dari 5 km dari toko.');
+    if (
+      roundedDistanceKm == null ||
+      roundedDistanceKm >= MAX_DELIVERY_DISTANCE_KM
+    ) {
+      Alert.alert(
+        'Di luar jangkauan',
+        'Alamat pengiriman lebih dari 5 km dari toko.',
+      );
       return;
     }
     if (!proofUrl) {
-      Alert.alert('Bukti pembayaran', 'Unggah bukti pembayaran terlebih dahulu.');
+      Alert.alert(
+        'Bukti pembayaran',
+        'Unggah bukti pembayaran terlebih dahulu.',
+      );
       return;
     }
 
@@ -289,13 +302,18 @@ const PaymentScreen = ({navigation, route}) => {
       <StatusBar backgroundColor="#FF6B35" barStyle="light-content" />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Image source={require('../../assets/back.png')} style={styles.backIcon} />
+          <Image
+            source={require('../../assets/back.png')}
+            style={styles.backIcon}
+          />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Pembayaran Pesanan</Text>
         <View style={styles.backIcon} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}>
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>Lokasi / Alamat Tujuan</Text>
           <TextInput
