@@ -23,11 +23,8 @@ import NotificationBell from '../components/NotificationBell';
 
 // Komponen untuk menampilkan item pesanan
 const OrderItem = ({item, onPress}) => {
-  // Format total harga
   const totalValue = Number(item.total_price ?? item.total_amount ?? 0);
   const total = `Rp ${totalValue.toLocaleString('id-ID')}`;
-
-  // Format tanggal (asumsi format ISO dari backend)
   const dateObj = new Date(item.created_at);
   const dateStr = !isNaN(dateObj.getTime())
     ? dateObj.toLocaleDateString('id-ID', {
@@ -53,7 +50,7 @@ const OrderItem = ({item, onPress}) => {
       </View>
 
       <View style={styles.orderContent}>
-        {/* Placeholder image karena API backend saat ini mungkin tidak mereturn image restoran di list order */}
+        {/* Placeholder image API backend saat tidak mereturn image restoran di list order */}
         <Image
           source={require('../../assets/restaurant.png')}
           style={styles.orderImage}
