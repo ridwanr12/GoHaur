@@ -44,9 +44,12 @@ const SigninScreen = ({navigation}) => {
       // berdasarkan state token yang sudah terisi.
     } catch (error) {
       logger.error('Login gagal:', error.message);
+      const message = String(error?.message || '');
       Alert.alert(
         'Login Gagal',
-        error.response?.data?.message || 'Terjadi kesalahan pada server',
+        message.startsWith('401')
+          ? 'Email atau password salah'
+          : message || 'Terjadi kesalahan pada server',
       );
     } finally {
     }

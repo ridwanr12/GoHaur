@@ -69,6 +69,12 @@ const SignupScreen = ({navigation}) => {
       return false;
     }
 
+    // Samakan dengan aturan backend: minimal 8 karakter setelah trim
+    if (password.trim().length < 8) {
+      setError('Password minimal 8 karakter');
+      return false;
+    }
+
     if (password !== confirmPassword) {
       setError('Password dan konfirmasi password tidak cocok');
       return false;
